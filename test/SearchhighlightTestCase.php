@@ -28,10 +28,14 @@ class SearchhighlightTestCase extends \PHPUnit\Framework\TestCase
         require_once $corePath . 'model/searchhighlight/searchhighlight.class.php';
 
         $this->searchhighlight = new SearchHighlight($this->modx);
-        $this->searchhighlight->options['debug'] = true;
+        // Activate it in a test to check the logging, otherwise the error log is filled
+        $this->searchhighlight->options['debug'] = false;
 
-        /* make sure to reset MODX placeholders so as not to keep placeholder data across tests */
-        $this->modx->placeholders = [];
+        /* make sure to reset MODX placeholders so as not to keep placeholder data across tests,
+        but keep the system setting placeholders, static elements need them in their file path */
+        $this->modx->placeholders = array_filter($this->modx->placeholders, function ($key) {
+            return strpos($key, '+') === 0;
+        }, ARRAY_FILTER_USE_KEY);
         $this->modx->searchhighlight = &$this->searchhighlight;
 
         error_reporting(E_ALL);

@@ -8,8 +8,8 @@ The plugin in this package highlights the searched terms in the `searched` reque
 displayed page. If the request parameter `searchtype` is filled with `exactphrase`, only the full request in `searched`
 is highlighted.
 
-The highlight result could be templated with a chunk, that could be referenced in the MODX system settings. A lot of
-SearchHighlight options could be changed with the system settings in the `searchhighlight` namespace.
+The highlight result can be templated with a chunk that can be referenced in the MODX system settings. A lot of
+SearchHighlight options can be changed with the system settings in the `searchhighlight` namespace.
 
 ## Installation
 
